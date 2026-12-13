@@ -18,6 +18,30 @@ export const ARCHITECTURE_PROJECTS = [
     ],
   },
   {
+    id: "trace",
+    label: "DeployTrace",
+    title: "DeployTrace",
+    github: "https://github.com/priyanshikothari10/deploytrace",
+    description: "Readiness and request monitoring for a Python service.",
+    nodes: [
+      { name: "1. HTTP service", detail: "The Python container listens on port 8000." },
+      { name: "2. Readiness", detail: "Kubernetes requests /health every five seconds to check readiness." },
+      { name: "3. Metrics", detail: "The /metrics endpoint exposes counters for HTTP 200 and 404 responses." },
+    ],
+  },
+  {
+    id: "motivation",
+    label: "JustNeedMotivation",
+    title: "JustNeedMotivation",
+    github: "https://github.com/priyanshikothari10/JustNeedMotivation",
+    description: "A Jenkins pipeline with Kubernetes rollback.",
+    nodes: [
+      { name: "1. Build", detail: "Jenkins checks out the code, installs dependencies, runs lint checks and builds the app." },
+      { name: "2. Publish", detail: "The pipeline builds a Docker image and pushes it to Docker Hub." },
+      { name: "3. Rollout", detail: "Jenkins watches the rollout for up to 180 seconds and runs rollout undo on failure." },
+    ],
+  },
+  {
     id: "lamp",
     label: "LAMP on AWS",
     title: "LAMP Stack Deployment on AWS",
@@ -93,7 +117,7 @@ export default function InteractiveProjectArchitecture({ theme, activeProjectId,
   }
 
   return (
-    <div className="mt-8 rounded-xl border border-cyan-400/15 bg-slate-950/30 p-5 sm:p-6 backdrop-blur-md text-left">
+    <div id="architecture" className="scroll-mt-40 sm:scroll-mt-28 mt-8 rounded-xl border border-cyan-400/15 bg-slate-950/30 p-5 sm:p-6 backdrop-blur-md text-left">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
         <div>
           <span className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-400">

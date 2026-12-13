@@ -6,17 +6,18 @@ const STAGES = [
   { name: "Dockerize", icon: Container, log: "docker build -t priyanshikothari10/portfolio:latest ." },
   { name: "Push Image", icon: Box, log: "docker push priyanshikothari10/portfolio:latest → Docker Hub" },
   { name: "K8s Rollout", icon: Rocket, log: "kubectl apply -f k8s/ & kubectl rollout status deployment/portfolio-app" },
-  { name: "Ingress & HPA", icon: TestTube2, log: "NGINX Ingress routing configured · HPA active (min:2, max:10)" },
+  { name: "Ingress & HPA", icon: TestTube2, log: "NGINX Ingress routing configured · HPA active (min:2, max:5)" },
 ];
 
 export default function DeployPipeline({ theme }) {
   const [status, setStatus] = useState(STAGES.map(() => "idle"));
-  const [log, setLog] = useState("Ready to trigger automated deployment workflow.");
+  const [log, setLog] = useState("Run a simulation of the deployment steps.");
   const [running, setRunning] = useState(false);
   const mounted = useRef(true);
   const aurora = theme === "aurora";
 
   useEffect(() => {
+    mounted.current = true;
     return () => {
       mounted.current = false;
     };
@@ -34,17 +35,17 @@ export default function DeployPipeline({ theme }) {
       setStatus((current) => current.map((val, idx) => (idx === i ? "done" : val)));
     }
     if (mounted.current) {
-      setLog("✓ Production deployment successful. App online at portfolio.priyanshicloud.space");
+      setLog("✓ Simulation complete. All five stages passed.");
       setRunning(false);
     }
   }
 
   return (
-    <div className="mt-8 rounded-xl border border-cyan-400/15 bg-slate-950/30 p-5 sm:p-6 backdrop-blur-md text-left">
+    <div id="deploy" className="scroll-mt-40 sm:scroll-mt-28 mt-8 rounded-xl border border-cyan-400/15 bg-slate-950/30 p-5 sm:p-6 backdrop-blur-md text-left">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
         <div>
           <span className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-400">
-            Deployment History &amp; Pipeline
+            Deployment simulation
           </span>
           <h3 className="mt-1 font-poppins text-lg font-semibold text-slate-100">
             Containerized Rollout Workflow
@@ -111,7 +112,7 @@ export default function DeployPipeline({ theme }) {
         })}
       </div>
 
-      <div className="mt-4 rounded-lg border border-cyan-400/10 bg-slate-950/60 p-3 font-mono text-xs text-slate-300">
+      <div className="mt-4 break-words rounded-lg border border-cyan-400/10 bg-slate-950/60 p-3 font-mono text-xs text-slate-300">
         <span className="text-cyan-300">$ </span>
         <span>{log}</span>
       </div>

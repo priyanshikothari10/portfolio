@@ -1,14 +1,9 @@
 import { useEffect, useState } from "react";
 import profile from "./assets/professional-portrait.png";
 import SoftGradientBackground from "./components/SoftGradientBackground.jsx";
-import TypingHero from "./components/TypingHero.jsx";
-import InteractiveTerminal from "./components/InteractiveTerminal.jsx";
-import DeployPipeline from "./components/DeployPipeline.jsx";
 import CommandPalette from "./components/CommandPalette.jsx";
 import LiveStatusBadge from "./components/LiveStatusBadge.jsx";
 import ResumeYaml from "./components/ResumeYaml.jsx";
-import InteractiveProjectArchitecture from "./components/InteractiveProjectArchitecture.jsx";
-import CertificationTimeline from "./components/CertificationTimeline.jsx";
 import {
   ArrowRight,
   Award,
@@ -20,19 +15,10 @@ import {
   Mail,
   Send,
   Terminal,
-  Cpu,
-  Layers,
-  Server,
   CheckCircle2,
 } from "lucide-react";
 
 const THEME_STORAGE_KEY = "portfolio-theme";
-
-const HERO_TYPING_PHRASES = [
-  "Cloud & DevOps Engineer",
-  "Building & Automating Cloud Deployments",
-  "Kubernetes & AWS Specialist",
-];
 
 const CONTACT_EMAIL = "priyanshi.pro10@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/priyanshi-kothari-93975932a/";
@@ -44,10 +30,18 @@ const K8S_WORDPRESS_URL =
 const PORTFOLIO_URL = "https://github.com/priyanshikothari10/portfolio";
 const RESUME_URL = "/Resume.pdf";
 
+function openEmailDraft(event) {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  const subject = "Portfolio enquiry from " + fields.get("name").trim();
+  const body = [fields.get("message").trim(), "", fields.get("name").trim(), fields.get("email")].join("\r\n");
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 const navItems = [
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
@@ -76,16 +70,16 @@ const skillCategories = [
   },
   {
     title: "PROGRAMMING",
-    items: ["C++", "SQL"],
+    items: ["Python", "C++", "SQL"],
   },
 ];
 
 const featuredProject = {
   id: "portfolio",
-  name: "DevOps-Enabled Portfolio Deployment",
+  name: "Cloud-Native Portfolio Deployment",
   badge: "React + Docker + Kubernetes + AWS EC2",
   description:
-    "Transformed a React + Vite portfolio from a standard web build into a containerized application managed with Kubernetes and hosted on AWS EC2, featuring Docker Hub registry integration, Services, NGINX Ingress, ConfigMaps, Secrets, replica sets, and Horizontal Pod Autoscaling (HPA).",
+    "I packaged this portfolio with Docker and NGINX, then deployed it to Kubernetes on an AWS EC2 instance. The autoscaler targets 70% CPU utilisation and scales between two and five replicas.",
   stack: [
     "React + Vite",
     "Docker",
@@ -106,6 +100,20 @@ const featuredProject = {
 };
 
 const secondaryProjects = [
+  {
+    id: "trace",
+    name: "DeployTrace",
+    description: "Built a Python service that reports its version and health. Kubernetes checks readiness every five seconds, and Prometheus counters separate successful requests from 404s.",
+    stack: ["Python", "Prometheus", "Docker", "Kubernetes"],
+    github: GITHUB_URL + "/deploytrace",
+  },
+  {
+    id: "motivation",
+    name: "JustNeedMotivation",
+    description: "Built a seven-stage Jenkins pipeline for a productivity app. It publishes Docker images and rolls back the Kubernetes release if rollout checks fail or exceed 180 seconds.",
+    stack: ["Jenkins", "Docker Hub", "Kubernetes"],
+    github: GITHUB_URL + "/JustNeedMotivation",
+  },
   {
     id: "lamp",
     name: "LAMP Stack Deployment on AWS",
@@ -157,9 +165,11 @@ const experienceData = [
 ];
 
 const certificationsData = [
-  { name: "RHCSA", issuer: "Red Hat", detail: "Red Hat Certified System Administrator (RHEL 9)" },
+  { name: "Kubernetes Training", issuer: "GRRAS Solutions", detail: "Industrial training in Kubernetes administration", url: "https://certificate.grras.com/verify/ad28acf529363" },
+  { name: "DevOps Course", issuer: "GRRAS Solutions", detail: "Course completion certificate", url: "https://certificate.grras.com/verify/36f5b10019074" },
+  { name: "RHCSA", url: "https://rhtapps.redhat.com/verify?certId=250-071-198", issuer: "Red Hat", detail: "Red Hat Certified System Administrator (RHEL 9)" },
   { name: "Oracle Fusion Cloud", issuer: "Oracle", detail: "Oracle Cloud Platform Infrastructure" },
-  { name: "Docker Specialist", issuer: "KodeKloud", detail: "Docker for the Absolute Beginner" },
+  { name: "Docker Fundamentals", url: "https://learn.kodekloud.com/learn/certificate/6462d7d7-cbbf-4467-8451-fc20e2765cd3", issuer: "KodeKloud", detail: "Docker for the Absolute Beginner" },
   { name: "MongoDB GenAI", issuer: "MongoDB", detail: "GenAI & Modern Database Fundamentals" },
 ];
 
@@ -168,11 +178,11 @@ function Section({ id, eyebrow, title, subtitle, children, className = "", theme
   return (
     <section
       id={id}
-      className={`relative mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8 dark:py-20 ${
+      className={`relative mx-auto w-full max-w-6xl scroll-mt-40 sm:scroll-mt-28 px-4 py-8 sm:px-6 lg:px-8 ${
         aurora ? "aurora-reveal-section" : ""
       } ${className}`}
     >
-      <div className="glass card-hover rounded-2xl border border-white/50 p-6 shadow-sm shadow-indigo-100/30 transition-all duration-300 dark:rounded-xl dark:border-white/[0.06] dark:bg-black/25 dark:shadow-none sm:p-10 lg:p-12">
+      <div className="glass rounded-2xl border border-white/50 p-6 shadow-sm shadow-indigo-100/30 transition-all duration-300 dark:rounded-xl dark:border-white/[0.06] dark:bg-black/25 dark:shadow-none sm:p-10 lg:p-12">
         <p
           className={`mb-1.5 text-xs font-semibold uppercase tracking-[0.2em] ${
             aurora ? "text-cyan-400/80" : "text-indigo-600 dark:text-neutral-500"
@@ -212,7 +222,6 @@ export default function App() {
   const [activeSection, setActiveSection] = useState("hero");
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [showYamlModal, setShowYamlModal] = useState(false);
-  const [selectedArchProject, setSelectedArchProject] = useState("portfolio");
 
   useEffect(() => {
     const root = document.documentElement;
@@ -283,7 +292,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative z-10 min-h-screen overflow-x-hidden text-slate-800 dark:text-neutral-300">
+    <div className="relative z-10 min-h-screen overflow-x-clip text-slate-800 dark:text-neutral-300">
       <SoftGradientBackground theme={theme} />
 
       {/* Header */}
@@ -299,7 +308,7 @@ export default function App() {
             </a>
 
             <div className="flex items-center gap-2 ml-auto">
-              <LiveStatusBadge theme={theme} compact={true} />
+
 
               <button
                 type="button"
@@ -307,7 +316,7 @@ export default function App() {
                 className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-violet-400/35 hover:bg-white/[0.1] transition"
                 aria-label="Search portfolio"
               >
-                Search <kbd className="rounded border border-current/20 px-1 text-[10px]">Ctrl+K</kbd>
+                Search <kbd className="hidden sm:inline rounded border border-current/20 px-1 text-[10px]">Ctrl+K</kbd>
               </button>
 
               <select
@@ -316,8 +325,8 @@ export default function App() {
                 className="rounded-lg border border-white/[0.12] bg-white/[0.06] py-1.5 pl-2 pr-6 text-xs font-medium text-neutral-200 shadow-sm outline-none focus:ring-1 focus:ring-cyan-500/30"
                 aria-label="Visual theme"
               >
-                <option value="aurora">Aurora Borealis</option>
-                <option value="midnight">Midnight Minimal</option>
+                <option value="aurora">Aurora</option>
+                <option value="midnight">Midnight</option>
               </select>
             </div>
           </div>
@@ -343,31 +352,22 @@ export default function App() {
         {/* HERO SECTION */}
         <section
           id="hero"
-          className="relative mx-auto w-full max-w-6xl px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:pb-28 lg:pt-24"
+          className="relative mx-auto w-full max-w-6xl px-4 scroll-mt-40 sm:scroll-mt-28 pb-20 pt-16 sm:px-6 lg:px-8 lg:pb-28 lg:pt-24"
         >
-          <div className="fade-in-up flex flex-col-reverse items-center justify-between gap-10 lg:flex-row lg:items-center lg:gap-8">
-            <div className="flex-1 w-full max-w-2xl lg:max-w-3xl text-left">
-              {/* Eyebrow */}
-              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/35 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">
-                <Cpu size={14} className="text-cyan-400" /> AI &amp; DATA SCIENCE • CLOUD &amp; DEVOPS
+          <div className="fade-in-up flex flex-col items-center justify-between gap-10 lg:flex-row lg:items-center lg:gap-8">
+            <div className="min-w-0 flex-1 w-full max-w-2xl lg:max-w-3xl text-left">
+              <p className="mb-6 flex items-center gap-3 text-sm text-slate-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-300" />
+                Open to Cloud &amp; DevOps roles · Jaipur, India
               </p>
-
-              {/* Main Heading */}
-              <h1 className="font-poppins text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-slate-100">
-                Priyanshi Kothari
+              <h1 className="font-poppins font-bold text-white">
+                Priyanshi <span>Kothari</span>
               </h1>
-
-              {/* Role */}
-              <div className="mt-3">
-                <TypingHero
-                  phrases={HERO_TYPING_PHRASES}
-                  className="min-h-[2.25rem] text-xl font-semibold text-cyan-300 sm:text-2xl"
-                />
-              </div>
-
-              {/* Supporting Text */}
-              <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-                Building, automating, and deploying reliable cloud infrastructure. RHCSA-certified B.Tech student with hands-on experience in Linux, AWS, Docker, Ansible, and Kubernetes.
+              <p className="mt-5 text-xl font-semibold tracking-tight text-cyan-200 sm:text-3xl">
+                Cloud &amp; DevOps
+              </p>
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
+                I’m a Red Hat Certified System Administrator and final-year B.Tech student. I build deployment pipelines, run containers on AWS and troubleshoot Kubernetes workloads.
               </p>
 
               {/* Hero Action Buttons */}
@@ -381,13 +381,14 @@ export default function App() {
 
                 <a
                   href={RESUME_URL}
-                  target="_blank"
-                  rel="noreferrer"
+                  download="Priyanshi_Kothari_Resume.pdf"
                   className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/35 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-slate-100 backdrop-blur-md transition hover:border-violet-400/45 hover:bg-white/[0.1]"
                 >
                   <Download size={16} /> Download Resume
                 </a>
 
+              </div>
+              <div className="secondary-actions mt-5 flex flex-wrap gap-4">
                 <button
                   type="button"
                   onClick={() => setShowYamlModal(!showYamlModal)}
@@ -423,56 +424,11 @@ export default function App() {
               )}
             </div>
 
-            {/* UNCLIPPED PROFILE PHOTO COMPOSITION */}
-            <div className="relative shrink-0 w-64 h-64 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] lg:ml-6 group flex items-center justify-center">
-              {/* Background ambient glow blob */}
-              <div className="absolute inset-2 rounded-full bg-gradient-to-tr from-cyan-500/30 via-purple-500/30 to-pink-500/30 blur-2xl opacity-60 transition duration-500 group-hover:opacity-80" />
-
-              {/* Decorative cyan/purple circular ring BEHIND portrait */}
-              <div className="absolute inset-4 rounded-full border-2 border-cyan-400/40 bg-slate-900/60 p-2 shadow-[0_0_40px_rgba(34,211,238,0.25)] backdrop-blur-sm transition duration-300 group-hover:border-violet-400/60" />
-
-              {/* Unclipped Portrait Image */}
-              <div className="relative z-10 h-full w-full flex items-center justify-center p-2">
-                <img
-                  src={profile}
-                  alt="Priyanshi Kothari"
-                  className="max-h-full max-w-full object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)] transition duration-300 group-hover:scale-[1.03]"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Quick Technical Highlights Pill Bar */}
-        <section className="relative mx-auto w-full max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
-          <div className="grid gap-3 grid-cols-2 sm:grid-cols-4">
-            <div className="rounded-xl border border-cyan-400/20 bg-slate-950/40 p-3.5 flex items-center gap-3">
-              <Award className="text-cyan-400 shrink-0" size={22} />
-              <div className="text-left">
-                <p className="text-xs font-bold text-slate-100">RHCSA Certified</p>
-                <p className="text-[11px] text-slate-400">Red Hat System Admin</p>
-              </div>
-            </div>
-            <div className="rounded-xl border border-violet-400/20 bg-slate-950/40 p-3.5 flex items-center gap-3">
-              <Server className="text-violet-400 shrink-0" size={22} />
-              <div className="text-left">
-                <p className="text-xs font-bold text-slate-100">Kubernetes</p>
-                <p className="text-[11px] text-slate-400">Internship Completed</p>
-              </div>
-            </div>
-            <div className="rounded-xl border border-sky-400/20 bg-slate-950/40 p-3.5 flex items-center gap-3">
-              <Cloud className="text-sky-400 shrink-0" size={22} />
-              <div className="text-left">
-                <p className="text-xs font-bold text-slate-100">AWS Cloud</p>
-                <p className="text-[11px] text-slate-400">EC2, RDS, S3, IAM</p>
-              </div>
-            </div>
-            <div className="rounded-xl border border-emerald-400/20 bg-slate-950/40 p-3.5 flex items-center gap-3">
-              <Layers className="text-emerald-400 shrink-0" size={22} />
-              <div className="text-left">
-                <p className="text-xs font-bold text-slate-100">Docker &amp; CI/CD</p>
-                <p className="text-[11px] text-slate-400">Ansible &amp; Jenkins</p>
-              </div>
+            <div className="portrait">
+              <img src={profile} alt="Priyanshi Kothari" fetchPriority="high" />
+              <a className="credential" href="https://rhtapps.redhat.com/verify?certId=250-071-198" target="_blank" rel="noreferrer">
+                <Award size={25} /> RHCSA certified <ExternalLink size={14} />
+              </a>
             </div>
           </div>
         </section>
@@ -481,19 +437,18 @@ export default function App() {
         <Section
           theme={theme}
           id="about"
-          eyebrow="Background"
+          eyebrow="My path into DevOps"
           title="About Me"
-          subtitle="Cloud & DevOps Engineer focusing on automation, containerization, and infrastructure."
         >
           <div className="space-y-4 text-sm sm:text-base leading-relaxed text-slate-300 text-left">
             <p>
-              I am a B.Tech student in <strong className="font-semibold text-cyan-200">Artificial Intelligence &amp; Data Science</strong> at Arya College of Engineering &amp; IT with a strong focus on Cloud Computing, DevOps Engineering, and Kubernetes orchestration.
+              I’m Priyanshi, a final-year <strong className="font-semibold text-cyan-200">Artificial Intelligence &amp; Data Science</strong> student at Arya College of Engineering &amp; IT in Jaipur. While building applications, I became curious about what happens after deployment. How do you release an update while people are still using the app?
             </p>
             <p>
-              I am <strong className="font-semibold text-slate-100">RHCSA-certified</strong> and have practical experience managing Linux environments (RHEL 9 / Ubuntu), configuring AWS cloud resources (EC2, RDS, S3, IAM, Security Groups), containerizing applications with Docker, automating server setups with Ansible, and orchestrating workloads with Kubernetes.
+              I started with Linux, earned my <strong className="font-semibold text-slate-100">Red Hat Certified System Administrator (RHCSA)</strong> certification and went on to study Kubernetes at <strong className="font-semibold text-slate-100">GRRAS Solutions</strong>. There, I learned to use pod logs and cluster events to trace problems with networking, storage and scheduling.
             </p>
             <p>
-              Recently, I completed a <strong className="font-semibold text-slate-100">Kubernetes Administrator Internship at GRRAS Solutions Pvt. Ltd.</strong>, where I worked with cluster workloads, Services, NGINX Ingress controllers, ConfigMaps, Secrets, RBAC, persistent volumes, and troubleshooting pod states.
+              I put those lessons to work on this portfolio. I packaged the site with Docker, deployed it on Kubernetes on AWS EC2 and configured it to add replicas as CPU usage rises. I’m looking for a Cloud or DevOps role where I can help a team ship updates safely and troubleshoot issues in production.
             </p>
 
             {/* Compact Technical Highlights */}
@@ -514,53 +469,20 @@ export default function App() {
           </div>
         </Section>
 
-        {/* SKILLS SECTION */}
-        <Section
-          theme={theme}
-          id="skills"
-          eyebrow="Technical Inventory"
-          title="Skills &amp; Technologies"
-          subtitle="Grouped by Cloud &amp; DevOps domains based on demonstrated project experience."
-        >
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {skillCategories.map((cat) => (
-              <article
-                key={cat.title}
-                className="rounded-xl border border-cyan-400/15 bg-slate-950/35 p-5 backdrop-blur-sm transition duration-300 hover:border-cyan-400/30 text-left"
-              >
-                <h3 className="font-poppins text-xs font-bold uppercase tracking-[0.16em] text-cyan-400">
-                  {cat.title}
-                </h3>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {cat.items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-300"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </Section>
-
         {/* FEATURED PROJECTS SECTION */}
         <Section
           theme={theme}
           id="projects"
           eyebrow="Hands-on Infrastructure"
           title="Featured Projects"
-          subtitle="Production-grade cloud deployments, Kubernetes architectures, containerization, and automation."
         >
-          {/* Primary Featured Project Card */}
+          {/* 01 / 06 Project Card */}
           <div className="rounded-xl border border-cyan-400/30 bg-slate-950/50 p-6 shadow-[0_0_30px_-10px_rgba(34,211,238,0.2)] sm:p-8 backdrop-blur-md text-left">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-300">
                 {featuredProject.badge}
               </span>
-              <span className="text-xs font-mono text-slate-400">Primary Featured</span>
+              <span className="text-xs font-mono text-slate-400">01 / 06</span>
             </div>
 
             <h3 className="font-poppins mt-3 text-2xl font-bold text-slate-100 sm:text-3xl">
@@ -618,18 +540,11 @@ export default function App() {
                   <ExternalLink size={15} /> Live Demo
                 </a>
               )}
-              <button
-                type="button"
-                onClick={() => setSelectedArchProject("portfolio")}
-                className="inline-flex items-center gap-2 rounded-lg border border-violet-400/30 bg-violet-500/10 px-4 py-2 text-xs font-semibold text-violet-200 transition hover:bg-violet-500/20"
-              >
-                <Layers size={15} /> View Architecture Flow
-              </button>
             </div>
           </div>
 
           {/* Secondary Projects Grid */}
-          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {secondaryProjects.map((p) => (
               <article
                 key={p.id}
@@ -637,7 +552,7 @@ export default function App() {
               >
                 <div>
                   <h4 className="font-poppins text-lg font-semibold text-slate-100">{p.name}</h4>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-400">{p.description}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{p.description}</p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {p.stack.map((item) => (
                       <span
@@ -650,7 +565,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-3">
+                <div className="mt-5 flex flex-wrap gap-3 items-center justify-between border-t border-white/[0.08] pt-3">
                   <a
                     href={p.github}
                     target="_blank"
@@ -659,27 +574,42 @@ export default function App() {
                   >
                     <Code2 size={13} /> GitHub Repository
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedArchProject(p.id)}
-                    className="text-xs text-violet-300 hover:underline"
-                  >
-                    Architecture →
-                  </button>
                 </div>
               </article>
             ))}
           </div>
+        </Section>
 
-          {/* Embedded Interactive Architecture */}
-          <InteractiveProjectArchitecture
-            theme={theme}
-            activeProjectId={selectedArchProject}
-            onSelectProject={(id) => setSelectedArchProject(id)}
-          />
-
-          {/* Embedded Deploy Pipeline / History */}
-          <DeployPipeline theme={theme} />
+        {/* SKILLS SECTION */}
+        <Section
+          theme={theme}
+          id="skills"
+          eyebrow="Technical Inventory"
+          title="Skills &amp; Technologies"
+          subtitle="Tools I use in my projects and training."
+        >
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {skillCategories.map((cat) => (
+              <article
+                key={cat.title}
+                className="rounded-xl border border-cyan-400/15 bg-slate-950/35 p-5 backdrop-blur-sm transition duration-300 hover:border-cyan-400/30 text-left"
+              >
+                <h3 className="font-poppins text-xs font-bold uppercase tracking-[0.16em] text-cyan-400">
+                  {cat.title}
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {cat.items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-300"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
         </Section>
 
         {/* EXPERIENCE SECTION */}
@@ -723,10 +653,9 @@ export default function App() {
           theme={theme}
           id="certifications"
           eyebrow="Validated Skills"
-          title="Certifications &amp; Learning"
-          subtitle="Industry credentials and active engineering development."
+          title="Certifications &amp; Training"
         >
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {certificationsData.map((c) => (
               <article
                 key={c.name}
@@ -736,12 +665,9 @@ export default function App() {
                 <h3 className="font-poppins mt-3 font-bold text-slate-100 text-base">{c.name}</h3>
                 <p className="mt-1 text-xs font-semibold text-violet-300">{c.issuer}</p>
                 <p className="mt-2 text-xs text-slate-400">{c.detail}</p>
+                {c.url && <a className="mt-3 inline-block text-sm text-cyan-300 underline" href={c.url} target="_blank" rel="noreferrer">View credential ↗</a>}
               </article>
             ))}
-          </div>
-
-          <div className="mt-6">
-            <CertificationTimeline theme={theme} />
           </div>
         </Section>
 
@@ -764,14 +690,11 @@ export default function App() {
                 Arya College of Engineering &amp; IT, Jaipur
               </p>
               <div className="mt-2 inline-flex items-center gap-2 rounded-md border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 font-mono text-xs font-bold text-cyan-300">
-                CGPA: 8.78
+                2023–2027 · CGPA 8.88
               </div>
             </div>
           </div>
         </Section>
-
-        {/* INTERACTIVE TERMINAL SECTION */}
-        <InteractiveTerminal theme={theme} />
 
         {/* CONTACT SECTION */}
         <Section
@@ -786,10 +709,10 @@ export default function App() {
               I am actively seeking internship or entry-level opportunities in <strong className="font-semibold text-slate-100">Cloud &amp; DevOps Engineering, Infrastructure Automation, and Kubernetes Operations</strong>. Feel free to reach out directly via email or connect on LinkedIn.
             </p>
 
-            <form className="mt-6 grid gap-4 sm:grid-cols-2">
+            <form onSubmit={openEmailDraft} className="mt-6 grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-400">Name</label>
-                <input
+                <label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-slate-400">Name</label>
+                <input id="contact-name" name="name" required
                   type="text"
                   placeholder="Your Name"
                   className="w-full rounded-lg border border-cyan-400/20 bg-slate-950/50 px-4 py-2.5 text-xs text-slate-200 outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30"
@@ -797,17 +720,17 @@ export default function App() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-400">Email</label>
-                <input
+                <label htmlFor="contact-email" className="mb-1.5 block text-xs font-medium text-slate-400">Email</label>
+                <input id="contact-email" name="email" required
                   type="email"
-                  placeholder={CONTACT_EMAIL}
+                  placeholder="you@example.com"
                   className="w-full rounded-lg border border-cyan-400/20 bg-slate-950/50 px-4 py-2.5 text-xs text-slate-200 outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-xs font-medium text-slate-400">Message</label>
-                <textarea
+                <label htmlFor="contact-message" className="mb-1.5 block text-xs font-medium text-slate-400">Message</label>
+                <textarea id="contact-message" name="message" required
                   rows={4}
                   placeholder="Your message..."
                   className="w-full rounded-lg border border-cyan-400/20 bg-slate-950/50 px-4 py-2.5 text-xs text-slate-200 outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30"
@@ -816,11 +739,14 @@ export default function App() {
 
               <div className="sm:col-span-2">
                 <button
-                  type="button"
+                  type="submit"
                   className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-sky-600 via-violet-600 to-purple-600 px-6 py-2.5 text-xs font-semibold text-white shadow-md transition hover:scale-[1.02]"
                 >
-                  <Send size={14} /> Send Message
+                  <Send size={14} /> Open email draft
                 </button>
+                <p className="mt-3 text-xs text-slate-300">
+                  Send the draft in your email app. If it doesn’t open, email me directly at the address below.
+                </p>
               </div>
             </form>
 
@@ -855,6 +781,7 @@ export default function App() {
       {/* FOOTER */}
       <footer className="mx-auto max-w-6xl px-4 pb-12 pt-8 text-center text-xs text-slate-500 sm:px-6 lg:px-8 border-t border-white/[0.06]">
         <p className="inline-flex items-center justify-center gap-2">
+          <LiveStatusBadge />
           <Cloud size={14} className="text-cyan-400" />
           <span>© 2026 Priyanshi Kothari · Cloud &amp; DevOps Engineer</span>
         </p>

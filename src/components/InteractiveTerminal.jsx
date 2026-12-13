@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 const COMMANDS = {
   whoami: "Priyanshi Kothari\nRHCSA-certified B.Tech student and aspiring Cloud & DevOps Engineer.",
   skills: "AWS · Docker · Kubernetes · Linux · Ansible\nJenkins · GitHub Actions · CI/CD · Shell",
-  projects: "DevOps-enabled portfolio deployment\nLAMP stack on AWS · Docker voting app · WordPress on Kubernetes",
+  projects: "Cloud-native portfolio deployment · DeployTrace · JustNeedMotivation\nLAMP stack on AWS · Docker voting app · WordPress on Kubernetes",
   certs: "RHCSA · Oracle Fusion Cloud · MongoDB GenAI\nDocker for the Absolute Beginner (KodeKloud)",
   help: "Available commands: whoami, skills, projects, certs, clear, help",
 };
@@ -43,7 +43,7 @@ export default function InteractiveTerminal({ theme }) {
   }
 
   return (
-    <section id="terminal" className={`relative mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8 dark:py-24 ${aurora ? "aurora-reveal-section" : ""}`}>
+    <section id="terminal" className={`relative mx-auto w-full max-w-6xl scroll-mt-40 sm:scroll-mt-28 px-4 py-14 sm:px-6 lg:px-8 dark:py-24 ${aurora ? "aurora-reveal-section" : ""}`}>
       <div className="glass card-hover rounded-2xl border border-white/50 p-6 shadow-sm shadow-indigo-100/30 dark:rounded-xl dark:border-white/[0.06] dark:bg-black/25 dark:shadow-none sm:p-12 lg:p-14">
         <p className={`mb-2 text-xs font-semibold uppercase tracking-[0.2em] ${aurora ? "text-cyan-400/80" : "text-indigo-600 dark:text-neutral-500"}`}>Interactive console</p>
         <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 dark:text-neutral-100 sm:text-3xl">Explore my work from the terminal</h2>

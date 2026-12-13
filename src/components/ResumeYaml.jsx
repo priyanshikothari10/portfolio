@@ -9,7 +9,7 @@ const yamlData = [
   { key: "metadata.name", value: "priyanshi-kothari" },
   { key: "spec.candidate.name", value: "Priyanshi Kothari" },
   { key: "spec.candidate.role", value: "Cloud & DevOps Engineer" },
-  { key: "spec.candidate.education", value: "B.Tech — AI & Data Science (CGPA: 8.78)" },
+  { key: "spec.candidate.education", value: "B.Tech — AI & Data Science (CGPA: 8.88)" },
   { key: "spec.certifications", value: "[RHCSA, Oracle Fusion Cloud, MongoDB GenAI, Docker]" },
   { key: "spec.internships", value: "[Kubernetes Administrator Intern @ GRRAS Solutions, Salesforce Arch Intern @ TechForce]" },
   { key: "spec.skills.cloud", value: "[AWS EC2, RDS, S3, IAM, Security Groups]" },
@@ -23,7 +23,7 @@ export default function ResumeYaml({ theme, onClose }) {
 
   return (
     <div className="rounded-xl border border-cyan-400/20 bg-slate-950/85 p-5 shadow-[0_0_40px_-10px_rgba(34,211,238,0.25)] backdrop-blur-xl text-left">
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+      <div className="flex flex-wrap items-center gap-3 justify-between border-b border-white/[0.08] pb-3">
         <div className="flex items-center gap-2">
           <Terminal size={16} className="text-cyan-400" />
           <span className="font-mono text-xs font-semibold text-slate-200">resume.yaml — Declarative Configuration</span>
@@ -35,7 +35,7 @@ export default function ResumeYaml({ theme, onClose }) {
             onClick={() => setDownloaded(true)}
             className="inline-flex items-center gap-1.5 rounded border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-cyan-200 transition hover:bg-cyan-500/20"
           >
-            <Download size={13} /> kubectl apply -f resume.yaml
+            <Download size={13} /> Download PDF
           </a>
           {onClose && (
             <button
@@ -61,7 +61,7 @@ export default function ResumeYaml({ theme, onClose }) {
 
       {downloaded ? (
         <div className="mt-3 rounded border border-emerald-400/20 bg-emerald-500/10 p-2 font-mono text-[11px] text-emerald-300">
-          $ kubectl apply -f resume.yaml → Downloaded Priyanshi_Kothari_Resume.pdf ✓
+          PDF download requested.
         </div>
       ) : null}
     </div>

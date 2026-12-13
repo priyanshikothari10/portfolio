@@ -8,11 +8,13 @@
 
 ## 👩‍💻 About Me
 
-**Cloud & DevOps Engineer** | B.Tech student in Artificial Intelligence & Data Science at Arya College of Engineering & IT (CGPA: 8.78).
+I’m a final-year B.Tech student in Artificial Intelligence & Data Science at Arya College of Engineering & IT, Jaipur, passionate about Cloud Computing, DevOps and Infrastructure Automation.
 
-RHCSA-certified with practical hands-on experience in Linux system administration (RHEL 9 / Ubuntu), AWS cloud services, Docker containerization, Ansible automation, and Kubernetes cluster orchestration.
+As a Red Hat Certified System Administrator (RHCSA), I have hands-on experience with Linux administration, AWS infrastructure, Docker, Kubernetes and CI/CD pipelines.
 
-Recently completed a **Kubernetes Administrator Internship** at GRRAS Solutions Pvt. Ltd., managing cluster workloads, Services, NGINX Ingress, ConfigMaps, Secrets, RBAC, persistent volumes, and troubleshooting pod states.
+During my Kubernetes Administration training at GRRAS Solutions, I worked on container orchestration, application deployments, scaling and troubleshooting. Through my personal projects, I’ve also explored deployment automation, application monitoring and automated rollbacks.
+
+My goal is to build reliable, scalable and automated infrastructure while growing as a Cloud & DevOps Engineer.
 
 ---
 
