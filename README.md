@@ -4,6 +4,12 @@
 - **Production Portfolio**: [priyanshi-kothari-portfolio.netlify.app](https://priyanshi-kothari-portfolio.netlify.app)
 - **Kubernetes Deployment**: [portfolio.priyanshicloud.space](http://portfolio.priyanshicloud.space)
 
+## AWS static hosting (in progress)
+
+I uploaded the React build to a private S3 bucket in Mumbai and deployed a Python Lambda function to log uploads of `index.html`. The next step is to confirm an automatic invocation from S3 in CloudWatch. CloudFront creation is pending AWS account verification.
+
+The [AWS deployment guide](aws-site/README.md) includes Terraform configuration, the upload script and checks for HTTPS, private bucket access and file integrity. The [GitHub Actions workflow](.github/workflows/portfolio-check.yml) runs checks without deploying infrastructure.
+
 ---
 
 ## 👩‍💻 About Me

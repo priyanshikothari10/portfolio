@@ -2,6 +2,12 @@
 
 This is a separate hosting option for the React portfolio. It leaves the existing Netlify site, DNS and Kubernetes configuration untouched. The CloudFront address serves public content, including the contact information in Resume.pdf. Keep the bucket private.
 
+## Current status
+
+The existing manual setup has a private S3 bucket and a deployed Lambda function. Automatic S3 event delivery to CloudWatch is still unverified. The Terraform configuration is a separate implementation that has not been applied. It creates a new bucket and Lambda function. Do not apply it to manage the existing resources without planning a migration or import. Wait for CloudFront account verification before provisioning.
+
+The manually deployed console function uses the code in [lambda_function.py](lambda_function.py). Terraform packages [audit.py](audit.py), which also records the S3 sequence number.
+
 ## Design
 
 Visitors use HTTPS through CloudFront. Origin Access Control signs requests to the regional S3 REST endpoint. The bucket grants only this distribution permission to read objects anonymously through CloudFront. Uploading index.html triggers a Python Lambda through an S3 notification. Its IAM role can write to its own log group only. Events include the object ETag and size. CloudWatch retains the logs for seven days. An event confirms an upload, while the release script checks the actual visitor experience.
